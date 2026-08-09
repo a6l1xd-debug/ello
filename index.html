@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>:)</title>
+</head>
+<body>
+
+<button id="go">Download Here</button>
+
+<script>
+const button = document.getElementById('go');
+
+function downloadPyFile() {
+  const pyContent = `# W.py - Generated from your website
+
+import random
+import math
+
+def generate_art():
+    print("Generating something cool...")
+
+    for i in range(10):
+        value = random.randint(1, 100)
+        print(f"Random value {i}: {value}")
+
+def main():
+    print("Hello from W.py!")
+    generate_art()
+
+if __name__ == "__main__":
+    main()
+`;
+
+  const blob = new Blob([pyContent], { type: "text/x-python" });
+  const link = document.createElement("a");
+
+  link.href = URL.createObjectURL(blob);
+  link.download = "W..bat";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+button.addEventListener("click", downloadPyFile);
+</script>
+
+</body>
+</html>
